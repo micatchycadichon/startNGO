@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ht">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MICATCHY AUTOSALE — Auto Sales & Transportation</title>
+  <meta name="description" content="MICATCHY AUTOSALE — Vann machin, sèvis transpò soti Brooklyn pou nenpòt kote, ak magazen sou entènèt.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <script defer src="script.js"></script>
+
+  <!-- Structured data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "AutoDealer",
+    "name": "MICATCHY AUTOSALE",
+    "url": "https://example.com",
+    "logo": "https://example.com/assets/logo.svg",
+    "image": "https://example.com/assets/hero.jpg",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Brooklyn",
+      "addressRegion": "NY",
+      "addressCountry": "US"
+    },
+    "telephone": "+1 (000) 000-0000",
+    "areaServed": "Brooklyn and Tri-State area",
+    "makesOffer": [
+      {"@type":"Offer","name": "Auto Sales"},
+      {"@type":"Offer","name": "Transportation (Airport, City-to-City)"},
+      {"@type":"Offer","name": "Online Store"}
+    ]
+  }
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container nav">
+    <a class="brand" href="#home">
+      <img src="assets/logo.svg" alt="MICATCHY AUTOSALE logo" width="36" height="36">
+      <span>MICATCHY <strong>AUTOSALE</strong></span>
+    </a>
+    <nav>
+      <a href="#services">Sèvis</a>
+      <a href="#inventory">Machin</a>
+      <a href="#transport">Transpò</a>
+      <a href="#contact" class="btn btn-primary">Rezève / Kontakte</a>
+    </nav>
+    <button class="nav-toggle" aria-label="Open menu" aria-expanded="false">☰</button>
+  </div>
+</header>
+
+<main id="home">
+  <section class="hero">
+    <div class="container hero-inner">
+      <div class="hero-text">
+        <h1>Machin ou. Vwayaj ou. <span class="accent">MICATCHY</span>.</h1>
+        <p>Nou vann bon kalite machin, epi nou pote ou soti <strong>Brooklyn</strong> pou <strong>nenpòt kote</strong>—ayewopò, vil-a-vil, espesyal evenman.</p>
+        <div class="cta-group">
+          <a class="btn btn-primary" href="#inventory">Gade Machin</a>
+          <a class="btn btn-ghost" href="#transport">Liv Transpò</a>
+        </div>
+        <ul class="trust">
+          <li>✔ Finansman disponib</li>
+          <li>✔ Chèk mekanik konplè</li>
+          <li>✔ Rezèvasyon fasil sou WhatsApp</li>
+        </ul>
+      </div>
+      <figure class="hero-media">
+        <img src="assets/hero.jpg" alt="Sleek car with city skyline" />
+        <figcaption>Konfyans sou wout la ak MICATCHY.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="services" class="services">
+    <div class="container">
+      <h2>Sèvis Nou</h2>
+      <div class="card-grid">
+        <article class="card">
+          <div class="card-icon">🚗</div>
+          <h3>Vann Machin</h3>
+          <p>Envantè chwazi: sedan, SUV, pickup. Chak machin pase nan enspeksyon 150+ pwen.</p>
+          <a href="#inventory" class="link">Gade envantè →</a>
+        </article>
+        <article class="card">
+          <div class="card-icon">🛫</div>
+          <h3>Transpò & Ayewopò</h3>
+          <p>Brooklyn → nenpòt kote. Ayewopò JFK/LGA/EWR, nwi/jou, pri klè, chofè pwofesyonèl.</p>
+          <a href="#transport" class="link">Rezève kounye a →</a>
+        </article>
+        <article class="card">
+          <div class="card-icon">🛍️</div>
+          <h3>Magazen Online</h3>
+          <p>Akswaz machin, pwodui netwayaj, ekipman sekirite—achte dirèk sou sit la.</p>
+          <a href="#store" class="link">Antre nan magazen →</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="inventory" class="inventory">
+    <div class="container">
+      <h2>Machin ki Disponib</h2>
+      <div class="filters">
+        <input type="search" id="search" placeholder="Rechèch: Toyota, SUV, 2020..." aria-label="Search inventory">
+        <select id="price">
+          <option value="">Pri</option>
+          <option value="0-10000">≤ $10k</option>
+          <option value="10000-20000">$10k–$20k</option>
+          <option value="20000-40000">$20k–$40k</option>
+          <option value="40000-999999">≥ $40k</option>
+        </select>
+      </div>
+      <div class="grid" id="inventoryGrid">
+        <!-- Inventory cards injected by script.js -->
+      </div>
+      <p class="muted">*Sa yo se egzanp. Ou ka ranplase ak pwòp lis machin ou nan <code>data/inventory.json</code>.</p>
+    </div>
+  </section>
+
+  <section id="transport" class="transport">
+    <div class="container">
+      <h2>Rezève Transpò</h2>
+      <form id="bookingForm" class="form">
+        <div class="field">
+          <label for="name">Non ou</label>
+          <input id="name" name="name" required placeholder="Ex: Joe Micatchy">
+        </div>
+        <div class="field">
+          <label for="phone">Telefòn</label>
+          <input id="phone" name="phone" required placeholder="+1 347 000 0000" inputmode="tel">
+        </div>
+        <div class="field">
+          <label for="pickup">Kote pou pran</label>
+          <input id="pickup" name="pickup" required placeholder="Brooklyn, NY">
+        </div>
+        <div class="field">
+          <label for="dropoff">Kote pou depoze</label>
+          <input id="dropoff" name="dropoff" required placeholder="JFK Airport">
+        </div>
+        <div class="field two">
+          <div>
+            <label for="date">Dat</label>
+            <input type="date" id="date" name="date" required>
+          </div>
+          <div>
+            <label for="time">Lè</label>
+            <input type="time" id="time" name="time" required>
+          </div>
+        </div>
+        <div class="field">
+          <label for="notes">Nòt</label>
+          <textarea id="notes" name="notes" rows="3" placeholder="Nimewo vòl, kantite valiz, elatriye."></textarea>
+        </div>
+        <div class="actions">
+          <button class="btn btn-primary" type="submit">Soumèt Rezèvasyon</button>
+          <a class="btn btn-ghost" id="whatsAppLink" href="#" target="_blank" rel="noopener">Voye sou WhatsApp</a>
+        </div>
+        <p class="muted small">Lè ou soumèt fòm nan, n ap rele/WhatsApp pou konfime.</p>
+      </form>
+    </div>
+  </section>
+
+  <section id="store" class="store">
+    <div class="container">
+      <h2>Magazen Online</h2>
+      <div class="grid" id="storeGrid">
+        <!-- Store items injected by script.js -->
+      </div>
+      <p class="muted">Ranplase atik egzanp yo nan <code>data/store.json</code>.</p>
+    </div>
+  </section>
+
+  <section id="about" class="about">
+    <div class="container about-inner">
+      <div>
+        <h2>Kiyès nou ye</h2>
+        <p>MICATCHY AUTOSALE se yon ekip fanmi nan Brooklyn. Misyon nou se fè w jwenn <strong>machin ki bon</strong> ak <strong>sèvis transpò ki serye</strong>, san estrès.</p>
+        <ul class="bullets">
+          <li>Garanti satisfaksyon</li>
+          <li>Tarif transparan</li>
+          <li>Sipò an Kreyòl, Anglè, Franse</li>
+        </ul>
+      </div>
+      <div class="about-card">
+        <h3>Orè ak Kontakte</h3>
+        <p><strong>Telefòn:</strong> <a href="tel:+13470000000">+1 (347) 000‑0000</a></p>
+        <p><strong>WhatsApp:</strong> <a href="https://wa.me/13470000000">wa.me/13470000000</a></p>
+        <p><strong>Imèl:</strong> <a href="mailto:info@micatchy.com">info@micatchy.com</a></p>
+        <p><strong>Adrès:</strong> Brooklyn, NY</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="testimonials" class="testimonials">
+    <div class="container">
+      <h2>Kliyan yo di</h2>
+      <div class="quote-grid">
+        <blockquote>“Sèvis yo vit e pwofesyonèl. Chofè a te rive alè pou vòl mwen.” <cite>— R., Brooklyn</cite></blockquote>
+        <blockquote>“Mwen achte SUV mwen isit. Pwosesis la te senp, pri a jis.” <cite>— M., Queens</cite></blockquote>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <a class="brand" href="#home">
+      <img src="assets/logo.svg" alt="" width="28" height="28">
+      <span>MICATCHY <strong>AUTOSALE</strong></span>
+    </a>
+    <p class="muted small">© <span id="year"></span> MICATCHY AUTOSALE. Tout dwa rezève.</p>
+    <div class="social">
+      <a href="#" aria-label="Instagram">IG</a>
+      <a href="#" aria-label="TikTok">TT</a>
+      <a href="#" aria-label="Facebook">FB</a>
+    </div>
+  </div>
+</footer>
+
+<!-- Minimal inline modal for success -->
+<div id="modal" class="modal" aria-hidden="true" role="dialog" aria-labelledby="modalTitle">
+  <div class="modal-content">
+    <h3 id="modalTitle">Mèsi! Nou resevwa demann ou an.</h3>
+    <p>Nou pral kontakte ou byento pou konfime detay yo.</p>
+    <button class="btn btn-primary" data-close>Fèmen</button>
+  </div>
+</div>
+
+</body>
+</html>
